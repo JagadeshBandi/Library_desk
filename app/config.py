@@ -13,9 +13,9 @@ class Settings(BaseSettings):
 
   @property
   def sqlalchemy_url(self) -> str:
-      # Neon gives postgresql://... SQLAlchemy + psycopg 3 wants postgresql+psycopg://
-      if self.database_url.startswith("postgresql://"):
-          return self.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
-      return self.database_url
+    # Neon gives postgresql://... SQLAlchemy + psycopg 3 wants postgresql+psycopg://
+    if self.database_url.startswith("postgresql://"):
+      return self.database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+    return self.database_url
 
 settings = Settings()
